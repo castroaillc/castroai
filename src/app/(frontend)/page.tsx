@@ -5,11 +5,25 @@ import type { Metadata } from 'next'
 
 import config from '@payload-config'
 import type { Media, Post } from '@/payload-types'
+import { personSchema, websiteSchema } from '@/lib/jsonld'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
 
 export const metadata: Metadata = {
   title: 'Steve Castro',
   description:
     'Software, hardware, and networking engineer. Writing about building things — systems, products, and ideas.',
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    title: 'Steve Castro',
+    description:
+      'Software, hardware, and networking engineer. Writing about building things.',
+    siteName: 'Steve Castro',
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const revalidate = 60
@@ -27,6 +41,15 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
+      />
+
       <section className="hero">
         <p className="hero__eyebrow">Engineer · Builder · Thinker</p>
         <h1 className="hero__title">Steve Castro</h1>

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { revalidatePath } from 'next/cache'
 
 import { slugify } from '../utilities/slugify'
 
@@ -18,6 +19,15 @@ export const Posts: CollectionConfig = {
           data.slug = slugify(data.title as string)
         }
         return data
+      },
+    ],
+    afterChange: [
+      async ({ doc }) => {
+        if (doc.status === 'published' && doc.slug) {
+          revalidatePath('/blog')
+          revalidatePath(`/blog/${doc.slug}`)
+          revalidatePath('/')
+        }
       },
     ],
   },

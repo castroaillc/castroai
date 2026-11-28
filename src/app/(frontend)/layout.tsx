@@ -4,7 +4,10 @@ import type { Metadata } from 'next'
 
 import './styles.css'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | Steve Castro',
     default: 'Steve Castro',

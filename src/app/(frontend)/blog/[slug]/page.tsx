@@ -7,6 +7,9 @@ import type { Metadata } from 'next'
 
 import config from '@payload-config'
 import type { Media } from '@/payload-types'
+import { blogPostingSchema, breadcrumbSchema, videoObjectSchema } from '@/lib/jsonld'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
 
 export const revalidate = 60
 
@@ -96,8 +99,31 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
   const youtubeId = post.youtubeUrl ? getYouTubeId(post.youtubeUrl) : null
 
+  const articleSchema = blogPostingSchema(post, slug)
+  const breadcrumb = breadcrumbSchema([
+    { name: 'Home', url: SITE_URL },
+    { name: 'Blog', url: `${SITE_URL}/blog` },
+    { name: post.title, url: `${SITE_URL}/blog/${slug}` },
+  ])
+  const videoSchema = youtubeId ? videoObjectSchema(post, youtubeId) : null
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      {videoSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+        />
+      )}
+
       <div className="article-header">
         <nav aria-label="Breadcrumb" style={{ marginBottom: '1.5rem', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
           <Link href="/blog" style={{ color: 'var(--color-muted)', textDecoration: 'none' }}>
