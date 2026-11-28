@@ -6,7 +6,30 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  {
+    key: 'Content-Security-Policy',
+    value: [
+      "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: https:",
+      "img-src 'self' data: blob: https:",
+      "frame-ancestors 'self'",
+    ].join('; '),
+  },
+]
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: securityHeaders,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       {
@@ -15,9 +38,9 @@ const nextConfig: NextConfig = {
       },
     ],
     localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
+      { pathname: '/api/media/file/**' },
+      { pathname: '/headshot.png' },
+      { pathname: '/steven-cutout.webp' },
     ],
   },
   webpack: (webpackConfig) => {

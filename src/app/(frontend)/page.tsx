@@ -1,23 +1,25 @@
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { getPayload } from 'payload'
 import type { Metadata } from 'next'
 
 import config from '@payload-config'
 import type { Post } from '@/payload-types'
-import { personSchema, websiteSchema } from '@/lib/jsonld'
+import { personSchema, websiteSchema, organizationSchema } from '@/lib/jsonld'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
 
 export const metadata: Metadata = {
   title: 'Steven Castro — Software Engineer, AI Systems',
   description:
     'Full-stack engineer and AI systems builder based in New York. 10+ years building production systems at Cisco, Fox Corp, RVO Health, and more.',
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
+  alternates: { canonical: `${SITE_URL}/` },
+  robots: 'index, follow, max-image-preview:large',
   openGraph: {
     type: 'website',
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     title: 'Steven Castro — Software Engineer, AI Systems',
     description:
       'Full-stack engineer and AI systems builder based in New York. 10+ years building production systems at Cisco, Fox Corp, RVO Health, and more.',
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og?title=Steven+Castro&tags=AI+Engineering%2CFull-Stack%2CNew+York`,
         width: 1200,
         height: 630,
+        alt: 'Steven Castro — Software Engineer and AI Systems builder based in New York',
       },
     ],
   },
@@ -61,6 +64,10 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
+      />
 
       {/* Hero */}
       <section className="lp-hero">
@@ -81,12 +88,12 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="lp-hero__photo-wrap">
-            <img
+            <Image
               src="/headshot.png"
               alt="Steven Castro"
-              loading="eager"
               width={360}
               height={480}
+              priority
             />
           </div>
         </div>
@@ -120,7 +127,7 @@ export default async function HomePage() {
             <h3 className="lp-service-card__heading">Full-Stack Systems</h3>
             <p className="lp-service-card__body">
               TypeScript, Next.js, NestJS, GraphQL, PostgreSQL. Auth flows, data modeling, and
-              APIs — owned end-to-end from schema to deployed UI.
+              APIs — built for Fox Corp streaming and RVO Health&apos;s patient platform.
             </p>
           </div>
           <div className="lp-service-card">
@@ -149,7 +156,7 @@ export default async function HomePage() {
       <section className="lp-contact">
         <h2 className="lp-contact__title">Let&rsquo;s build something.</h2>
         <p className="lp-contact__sub">
-          Available for consulting. AI engineering, cloud infrastructure, full-stack systems.
+          Available for consulting. I&rsquo;ve shipped production AI pipelines, multi-cloud Kubernetes deployments, and full-stack products at scale.
         </p>
         <a href="mailto:castrostevenyc@gmail.com" className="btn btn-signal">
           Get in touch

@@ -1,13 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { ThemeProvider } from 'next-themes'
 
 import './globals.css'
 import './styles.css'
 import { fontVariables } from './fonts'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -16,6 +16,18 @@ export const metadata: Metadata = {
     default: 'Steve Castro',
   },
   description: 'Software, hardware, and networking engineer.',
+  manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
+      { url: '/castro-ai-favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0B1220',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

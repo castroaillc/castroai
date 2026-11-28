@@ -1,12 +1,13 @@
 import type { Post, Media } from '@/payload-types'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
-const AUTHOR_NAME = 'Steve Castro'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
+const AUTHOR_NAME = 'Steven Castro'
 
 export function personSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
     name: AUTHOR_NAME,
     url: SITE_URL,
     sameAs: [],
@@ -17,9 +18,24 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: AUTHOR_NAME,
+    alternateName: ['Steve Castro'],
+    url: SITE_URL,
+    inLanguage: 'en',
+    author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: AUTHOR_NAME },
+  }
+}
+
+export function organizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#organization`,
     name: AUTHOR_NAME,
     url: SITE_URL,
-    author: { '@type': 'Person', name: AUTHOR_NAME },
+    logo: `${SITE_URL}/castro-ai-logo-primary.svg`,
+    sameAs: [],
   }
 }
 
