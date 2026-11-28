@@ -24,9 +24,13 @@ export const Posts: CollectionConfig = {
     afterChange: [
       async ({ doc }) => {
         if (doc.status === 'published' && doc.slug) {
-          revalidatePath('/blog')
-          revalidatePath(`/blog/${doc.slug}`)
-          revalidatePath('/')
+          try {
+            revalidatePath('/blog')
+            revalidatePath(`/blog/${doc.slug}`)
+            revalidatePath('/')
+          } catch {
+            // revalidatePath requires a Next.js request context; safe to skip outside it
+          }
         }
       },
     ],

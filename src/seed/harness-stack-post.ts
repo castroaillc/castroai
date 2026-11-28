@@ -147,16 +147,24 @@ const content = {
 // ─── Seed ─────────────────────────────────────────────────────────────────────
 
 async function uploadCover(payload: Awaited<ReturnType<typeof getPayload>>) {
-  // Reuse if already uploaded
   const existing = await payload.find({
     collection: 'media',
     where: { filename: { equals: 'harness-stack-cover.png' } },
     limit: 1,
     depth: 0,
   })
+
   if (existing.docs.length > 0) {
-    console.log('Cover image already exists, reusing.')
-    return existing.docs[0]
+    const doc = existing.docs[0]
+    // If the stored URL is a local-disk path the blob adapter was disabled during
+    // the last seed run; delete and re-upload so the file lands in Vercel Blob.
+    if (typeof doc.url === 'string' && doc.url.startsWith('/api/media/file/')) {
+      console.log('Cover image has local-disk URL — deleting and re-uploading to Vercel Blob…')
+      await payload.delete({ collection: 'media', id: doc.id })
+    } else {
+      console.log('Cover image already in Vercel Blob, reusing.')
+      return doc
+    }
   }
 
   console.log('Rasterizing cover SVG → PNG via sharp…')
