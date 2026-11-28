@@ -780,6 +780,112 @@ body {
   margin: 0 0 2rem;
 }
 
+/* ---- About prose ---- */
+
+.lp-about__text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  max-width: 68ch;
+}
+
+.lp-about__text p {
+  margin: 1.25rem 0;
+}
+
+.lp-about__text p:first-child {
+  margin-top: 0;
+}
+
+/* ---- Stats strip ---- */
+
+.lp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 4rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lp-stat__value {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  line-height: 1;
+  display: block;
+}
+
+.lp-stat__label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* ---- FAQ ---- */
+
+.lp-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 72ch;
+}
+
+.lp-faq__q {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 0.75rem;
+  color: var(--color-text);
+}
+
+.lp-faq__a {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---- Quote ---- */
+
+.lp-quote {
+  border-left: 4px solid var(--color-accent);
+  padding: 1.25rem 1.75rem;
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  max-width: 64ch;
+  margin: 0;
+}
+
+.lp-quote__text {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--color-text);
+  margin: 0 0 1rem;
+}
+
+.lp-quote__cite {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: normal;
+}
+
+/* ---- Updated stamp ---- */
+
+.lp-updated {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+  margin: 0 0 2rem;
+}
+
 /* ---- Responsive ---- */
 
 @media (max-width: 768px) {
