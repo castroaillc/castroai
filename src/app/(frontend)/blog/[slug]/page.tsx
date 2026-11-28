@@ -55,21 +55,27 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
           ? (post.coverImage as Media)
           : null
 
+    const ogTitle = post.seo?.metaTitle ?? post.title
+    const ogDesc = post.seo?.metaDescription ?? post.excerpt ?? undefined
+    const tagList = (post.tags ?? []).map((t) => t.tag).join(',')
+    const dynamicOgUrl = `${SITE_URL}/og?title=${encodeURIComponent(ogTitle)}&tags=${encodeURIComponent(tagList)}`
+    const ogImageUrl = ogImage?.url ?? dynamicOgUrl
+
     return {
-      title: post.seo?.metaTitle ?? post.title,
-      description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
+      title: ogTitle,
+      description: ogDesc,
       openGraph: {
-        title: post.seo?.metaTitle ?? post.title,
-        description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
+        title: ogTitle,
+        description: ogDesc,
         type: 'article',
         publishedTime: post.publishedAt ?? undefined,
-        images: ogImage?.url ? [{ url: ogImage.url }] : [],
+        images: [{ url: ogImageUrl, width: 1200, height: 630 }],
       },
       twitter: {
         card: 'summary_large_image',
-        title: post.seo?.metaTitle ?? post.title,
-        description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
-        images: ogImage?.url ? [ogImage.url] : [],
+        title: ogTitle,
+        description: ogDesc,
+        images: [ogImageUrl],
       },
     }
   } catch {

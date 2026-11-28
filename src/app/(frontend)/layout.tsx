@@ -26,8 +26,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-nav">
           <div className="site-wrapper">
             <div className="site-nav__inner">
-              <Link href="/" className="site-nav__brand">
-                Steve Castro
+              <Link href="/" className="site-nav__brand" aria-label="Castro AI">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" height="28" aria-hidden="true">
+                  <path d="M44 20H28A8 8 0 0 0 20 28V36A8 8 0 0 0 28 44H39.5" fill="none" stroke="currentColor" strokeWidth="5.5"/>
+                  <circle cx="44" cy="44" r="4.5" fill="none" stroke="currentColor" strokeWidth="2.5"/>
+                  <circle cx="44" cy="20" r="5" style={{ fill: 'var(--signal)' }}/>
+                  <text x="72" y="44" fontFamily="Space Grotesk, sans-serif" fontWeight={700} fontSize={44} letterSpacing="-1.5" fill="currentColor">
+                    Castro
+                    <tspan fontFamily="JetBrains Mono, monospace" fontWeight={500} style={{ fill: 'var(--signal)' }} dx={7}>AI</tspan>
+                  </text>
+                </svg>
               </Link>
               <nav aria-label="Main navigation">
                 <ul className="site-nav__links">
