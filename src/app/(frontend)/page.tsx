@@ -1,59 +1,91 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
-import { getPayload } from 'payload'
 import React from 'react'
-import { fileURLToPath } from 'url'
+import Link from 'next/link'
+import { getPayload } from 'payload'
+import type { Metadata } from 'next'
 
-import config from '@/payload.config'
-import './styles.css'
+import config from '@payload-config'
+import type { Media, Post } from '@/payload-types'
+
+export const metadata: Metadata = {
+  title: 'Steve Castro',
+  description:
+    'Software, hardware, and networking engineer. Writing about building things — systems, products, and ideas.',
+}
+
+export const revalidate = 60
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
+  const payload = await getPayload({ config })
 
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const { docs: recentPosts } = await payload.find({
+    collection: 'posts',
+    where: { status: { equals: 'published' } },
+    sort: '-publishedAt',
+    limit: 3,
+    depth: 1,
+  })
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
+    <>
+      <section className="hero">
+        <p className="hero__eyebrow">Engineer · Builder · Thinker</p>
+        <h1 className="hero__title">Steve Castro</h1>
+        <p className="hero__sub">
+          Software, hardware, and networking — writing about the intersection of technology and
+          craft. Blog posts, videos, and a newsletter.
+        </p>
+        <Link href="/blog" className="hero__cta">
+          Read the blog →
+        </Link>
+      </section>
+
+      {recentPosts.length > 0 && (
+        <section className="section">
+          <h2 className="section-title">Recent posts</h2>
+          <div className="post-grid">
+            {recentPosts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
+
+function PostCard({ post }: { post: Post }) {
+  const coverImage = post.coverImage && typeof post.coverImage !== 'number' ? post.coverImage : null
+  const cardImage = coverImage?.sizes?.card ?? coverImage
+
+  const date = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : null
+
+  return (
+    <Link href={`/blog/${post.slug ?? post.id}`} className="post-card">
+      {cardImage?.url && (
+        <div className="post-card__image">
+          <img src={cardImage.url} alt={coverImage?.alt ?? ''} loading="lazy" />
         </div>
+      )}
+      <div className="post-card__body">
+        {date && <p className="post-card__meta">{date}</p>}
+        <h3 className="post-card__title">{post.title}</h3>
+        {post.excerpt && <p className="post-card__excerpt">{post.excerpt}</p>}
+        {post.tags && post.tags.length > 0 && (
+          <div className="tags">
+            {post.tags.map((t) => (
+              <span key={t.id} className="tag">
+                {t.tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+    </Link>
   )
 }
