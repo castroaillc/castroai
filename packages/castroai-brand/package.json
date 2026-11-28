@@ -1,0 +1,69 @@
+{
+  "name": "@castroai/brand",
+  "version": "1.0.0",
+  "description": "Castro AI design system: tokens, shadcn/ui theme, logo and Remotion helpers from one source of truth.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Steve Castro",
+  "homepage": "https://castroai.com",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./shadcn.css": {
+      "style": "./dist/shadcn.css",
+      "default": "./dist/shadcn.css"
+    },
+    "./tokens.css": {
+      "style": "./dist/tokens.css",
+      "default": "./dist/tokens.css"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./logo": {
+      "types": "./dist/logo.d.ts",
+      "import": "./dist/logo.js"
+    },
+    "./remotion": {
+      "types": "./dist/remotion.d.ts",
+      "import": "./dist/remotion.js"
+    },
+    "./registry/*": "./dist/registry/*",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "tokens",
+    "templates",
+    "src/shadcn"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "prepare": "node scripts/build.mjs",
+    "prepublishOnly": "node scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "@remotion/google-fonts": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "@remotion/google-fonts": { "optional": true }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}

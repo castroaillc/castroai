@@ -1,3 +1,9 @@
+packages:
+  - 'packages/*'
+
+onlyBuiltDependencies:
+  - "@castroaillc/brand@git+ssh://git@github.com/castroaillc/castroai-brand.git#34e8914dc39380cd3beace841da82e54801a81b5"
+
 allowBuilds:
   bufferutil: false
   esbuild: true

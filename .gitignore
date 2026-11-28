@@ -42,9 +42,15 @@ next-env.d.ts
 
 /media
 
+# Source archives and raw assets
+*.zip
+*.webp
+"Confident Modern Office Headshot.png"
+
 # Playwright
 node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+.env*

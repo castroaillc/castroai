@@ -18,19 +18,29 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
+    "@castroai/brand": "workspace:*",
     "@payloadcms/db-vercel-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
     "@payloadcms/storage-vercel-blob": "3.94.2",
     "@payloadcms/ui": "3.94.2",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
+    "lucide-react": "^1.83.0",
     "next": "16.4.6",
+    "next-themes": "^0.4.6",
     "payload": "3.94.2",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4"
+    "sharp": "0.35.4",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
@@ -54,6 +64,7 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
+      "@castroaillc/brand",
       "sharp",
       "esbuild",
       "unrs-resolver"

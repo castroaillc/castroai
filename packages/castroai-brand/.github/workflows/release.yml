@@ -1,0 +1,22 @@
+# Publishes @castroai/brand to GitHub Packages when you push a tag like v1.1.0.
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@castroai"
+      - run: npm run check   # fails if dist/ wasn't rebuilt or contrast regressed
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

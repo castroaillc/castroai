@@ -1,0 +1,6 @@
+/* app/globals.css — replaces everything `npx shadcn init` generated. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@castroai/brand/shadcn.css";
+
+/* Project-specific styles go below. Brand values live in @castroai/brand. */

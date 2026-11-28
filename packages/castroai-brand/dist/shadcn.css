@@ -1,0 +1,182 @@
+/* Castro AI design tokens v1.0.0. GENERATED from tokens/tokens.json. Do not edit by hand. */
+/* Use after `@import "tailwindcss";` in your globals.css. Replaces the :root/.dark/@theme blocks shadcn generates. */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 12px;
+  --background: #F7F8FA;
+  --foreground: #13213C;
+  --card: #FFFFFF;
+  --card-foreground: #13213C;
+  --popover: #FFFFFF;
+  --popover-foreground: #13213C;
+  --primary: #13213C;
+  --primary-foreground: #F7F8FA;
+  --secondary: #E8ECF2;
+  --secondary-foreground: #13213C;
+  --muted: #F0F3F7;
+  --muted-foreground: #4A5670;
+  --accent: #E8ECF2;
+  --accent-foreground: #13213C;
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE1EA;
+  --input: #7A859C;
+  --ring: #2E6BE6;
+  --chart-1: #2E6BE6;
+  --chart-2: #F25C1F;
+  --chart-3: #13213C;
+  --chart-4: #6E9BFF;
+  --chart-5: #7A859C;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #13213C;
+  --sidebar-primary: #13213C;
+  --sidebar-primary-foreground: #F7F8FA;
+  --sidebar-accent: #E8ECF2;
+  --sidebar-accent-foreground: #13213C;
+  --sidebar-border: #DCE1EA;
+  --sidebar-ring: #2E6BE6;
+  --signal: #F25C1F;
+  --signal-foreground: #13213C;
+  --signal-text: #C2410C;
+  --blueprint: #2E6BE6;
+  --link: #2459C7;
+  --grid: #E8ECF2;
+  --brand-shadow-sm: 0 1px 2px rgb(19 33 60 / 0.06);
+  --brand-shadow-md: 0 4px 16px rgb(19 33 60 / 0.08);
+}
+
+.dark {
+  --background: #0B1220;
+  --foreground: #E6EBF3;
+  --card: #111A2E;
+  --card-foreground: #E6EBF3;
+  --popover: #111A2E;
+  --popover-foreground: #E6EBF3;
+  --primary: #E6EBF3;
+  --primary-foreground: #0B1220;
+  --secondary: #1A2640;
+  --secondary-foreground: #E6EBF3;
+  --muted: #16213A;
+  --muted-foreground: #9AA6BC;
+  --accent: #1A2640;
+  --accent-foreground: #E6EBF3;
+  --destructive: #F87171;
+  --destructive-foreground: #0B1220;
+  --border: #22304A;
+  --input: #5B6B8C;
+  --ring: #6E9BFF;
+  --chart-1: #6E9BFF;
+  --chart-2: #FF7A45;
+  --chart-3: #E6EBF3;
+  --chart-4: #2E6BE6;
+  --chart-5: #9AA6BC;
+  --sidebar: #111A2E;
+  --sidebar-foreground: #E6EBF3;
+  --sidebar-primary: #FF7A45;
+  --sidebar-primary-foreground: #0B1220;
+  --sidebar-accent: #1A2640;
+  --sidebar-accent-foreground: #E6EBF3;
+  --sidebar-border: #22304A;
+  --sidebar-ring: #6E9BFF;
+  --signal: #FF7A45;
+  --signal-foreground: #0B1220;
+  --signal-text: #FF7A45;
+  --blueprint: #6E9BFF;
+  --link: #6E9BFF;
+  --grid: #16213A;
+  --brand-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --brand-shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-signal-text: var(--signal-text);
+  --color-blueprint: var(--blueprint);
+  --color-link: var(--link);
+  --color-grid: var(--grid);
+  --font-sans: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk, "Space Grotesk"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: calc(16px + 4px);
+  --shadow-sm: var(--brand-shadow-sm);
+  --shadow-md: var(--brand-shadow-md);
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.08em;
+  --text-display: 4.5rem;
+  --text-display--line-height: 1;
+  --container-prose: 68ch;
+  --container-site: 72rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-semibold tracking-heading;
+  }
+  code, pre, kbd, samp {
+    @apply font-mono;
+  }
+}
+
+/* Brand utilities */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-text);
+}
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

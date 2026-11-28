@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@castroai/brand/shadcn.css";
+
+/* Semantic aliases used in styles.css — mapped to brand tokens */
+:root {
+  /* Surfaces */
+  --color-bg: var(--background);
+  --color-surface: var(--card);
+  --color-surface-sunk: var(--muted);
+
+  /* Text */
+  --color-text: var(--foreground);
+  --color-text-muted: var(--muted-foreground);
+
+  /* Accent (signal orange) */
+  --color-accent: var(--signal);
+  --color-accent-text: var(--signal-text);
+  --color-on-accent: var(--signal-foreground);
+
+  /* Links */
+  --color-link: var(--link);
+  --color-link-hover: var(--blueprint);
+
+  /* Border */
+  --color-border: var(--border);
+
+  /* Tags */
+  --color-tag-bg: color-mix(in srgb, var(--link) 12%, var(--background));
+  --color-tag-text: var(--link);
+
+  /* Shadows */
+  --shadow-sm: var(--brand-shadow-sm);
+  --shadow-md: var(--brand-shadow-md);
+
+  /* Typography scale */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.015em;
+  --tracking-label: 0.08em;
+  --leading-tight: 1.1;
+
+  /* Layout */
+  --measure: 68ch;
+  --container-site: 72rem;
+}

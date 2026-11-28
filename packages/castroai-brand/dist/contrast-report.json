@@ -1,0 +1,306 @@
+[
+  {
+    "mode": "light",
+    "fg": "foreground",
+    "bg": "background",
+    "ratio": 15.08,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "card-foreground",
+    "bg": "card",
+    "ratio": 16.02,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "primary-foreground",
+    "bg": "primary",
+    "ratio": 15.08,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "secondary-foreground",
+    "bg": "secondary",
+    "ratio": 13.52,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "muted-foreground",
+    "bg": "muted",
+    "ratio": 6.61,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "muted-foreground",
+    "bg": "background",
+    "ratio": 6.92,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "muted-foreground",
+    "bg": "card",
+    "ratio": 7.35,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "accent-foreground",
+    "bg": "accent",
+    "ratio": 13.52,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "destructive-foreground",
+    "bg": "destructive",
+    "ratio": 6.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "destructive",
+    "bg": "background",
+    "ratio": 6.19,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "signal-foreground",
+    "bg": "signal",
+    "ratio": 4.83,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "signal-text",
+    "bg": "background",
+    "ratio": 4.87,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "signal-text",
+    "bg": "card",
+    "ratio": 5.18,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "link",
+    "bg": "background",
+    "ratio": 5.94,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "link",
+    "bg": "card",
+    "ratio": 6.31,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "sidebar-primary-foreground",
+    "bg": "sidebar-primary",
+    "ratio": 15.08,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "sidebar-accent-foreground",
+    "bg": "sidebar-accent",
+    "ratio": 13.52,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "input",
+    "bg": "card",
+    "ratio": 3.71,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "mode": "light",
+    "fg": "ring",
+    "bg": "background",
+    "ratio": 4.53,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "foreground",
+    "bg": "background",
+    "ratio": 15.64,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "card-foreground",
+    "bg": "card",
+    "ratio": 14.49,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "primary-foreground",
+    "bg": "primary",
+    "ratio": 15.64,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "secondary-foreground",
+    "bg": "secondary",
+    "ratio": 12.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "muted-foreground",
+    "bg": "muted",
+    "ratio": 6.52,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "muted-foreground",
+    "bg": "background",
+    "ratio": 7.63,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "muted-foreground",
+    "bg": "card",
+    "ratio": 7.06,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "accent-foreground",
+    "bg": "accent",
+    "ratio": 12.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "destructive-foreground",
+    "bg": "destructive",
+    "ratio": 6.77,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "destructive",
+    "bg": "background",
+    "ratio": 6.77,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "signal-foreground",
+    "bg": "signal",
+    "ratio": 7.24,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "signal-text",
+    "bg": "background",
+    "ratio": 7.24,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "signal-text",
+    "bg": "card",
+    "ratio": 6.71,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "link",
+    "bg": "background",
+    "ratio": 6.95,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "link",
+    "bg": "card",
+    "ratio": 6.44,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "sidebar-primary-foreground",
+    "bg": "sidebar-primary",
+    "ratio": 7.24,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "sidebar-accent-foreground",
+    "bg": "sidebar-accent",
+    "ratio": 12.57,
+    "min": 4.5,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "input",
+    "bg": "card",
+    "ratio": 3.24,
+    "min": 3,
+    "ok": true
+  },
+  {
+    "mode": "dark",
+    "fg": "ring",
+    "bg": "background",
+    "ratio": 6.95,
+    "min": 3,
+    "ok": true
+  }
+]

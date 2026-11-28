@@ -1,0 +1,173 @@
+/* Castro AI design tokens v1.0.0. GENERATED from tokens/tokens.json. Do not edit by hand. */
+:root {
+  --ink-900: #13213C;
+  --ink-700: #4A5670;
+  --ink-500: #5B6680;
+  --ink-400: #7A859C;
+  --ink-300: #DCE1EA;
+  --ink-200: #E8ECF2;
+  --ink-100: #F0F3F7;
+  --paper: #F7F8FA;
+  --white: #FFFFFF;
+  --signal-500: #F25C1F;
+  --signal-700: #C2410C;
+  --signal-300: #FF7A45;
+  --blueprint-500: #2E6BE6;
+  --blueprint-600: #2459C7;
+  --blueprint-300: #6E9BFF;
+  --night-900: #0B1220;
+  --night-850: #111A2E;
+  --night-800: #16213A;
+  --night-750: #1A2640;
+  --night-600: #22304A;
+  --night-500: #5B6B8C;
+  --night-300: #9AA6BC;
+  --night-100: #E6EBF3;
+  --red-700: #B42318;
+  --red-300: #F87171;
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-sunk: #F0F3F7;
+  --color-text: #13213C;
+  --color-text-muted: #4A5670;
+  --color-text-subtle: #5B6680;
+  --color-border: #DCE1EA;
+  --color-border-strong: #7A859C;
+  --color-grid: #E8ECF2;
+  --color-accent: #F25C1F;
+  --color-accent-text: #C2410C;
+  --color-on-accent: #13213C;
+  --color-link: #2459C7;
+  --color-link-hover: #13213C;
+  --color-diagram: #2E6BE6;
+  --color-inverse-bg: #13213C;
+  --color-inverse-text: #F7F8FA;
+  --color-focus: #2E6BE6;
+  --color-danger: #B42318;
+  --color-on-danger: #FFFFFF;
+  --shadow-sm: 0 1px 2px rgb(19 33 60 / 0.06);
+  --shadow-md: 0 4px 16px rgb(19 33 60 / 0.08);
+  --font-heading: var(--font-space-grotesk, "Space Grotesk"), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4.5rem;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.08em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --measure: 68ch;
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --container: 72rem;
+  --grid-size: 24px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+  --color-bg: #0B1220;
+  --color-surface: #111A2E;
+  --color-surface-sunk: #0B1220;
+  --color-text: #E6EBF3;
+  --color-text-muted: #9AA6BC;
+  --color-text-subtle: #9AA6BC;
+  --color-border: #22304A;
+  --color-border-strong: #5B6B8C;
+  --color-grid: #16213A;
+  --color-accent: #FF7A45;
+  --color-accent-text: #FF7A45;
+  --color-on-accent: #0B1220;
+  --color-link: #6E9BFF;
+  --color-link-hover: #E6EBF3;
+  --color-diagram: #6E9BFF;
+  --color-inverse-bg: #F7F8FA;
+  --color-inverse-text: #13213C;
+  --color-focus: #6E9BFF;
+  --color-danger: #F87171;
+  --color-on-danger: #0B1220;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+/* Follow the OS unless a theme was picked (.light/.dark class or data-theme). */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark):not([data-theme]) {
+    --color-bg: #0B1220;
+    --color-surface: #111A2E;
+    --color-surface-sunk: #0B1220;
+    --color-text: #E6EBF3;
+    --color-text-muted: #9AA6BC;
+    --color-text-subtle: #9AA6BC;
+    --color-border: #22304A;
+    --color-border-strong: #5B6B8C;
+    --color-grid: #16213A;
+    --color-accent: #FF7A45;
+    --color-accent-text: #FF7A45;
+    --color-on-accent: #0B1220;
+    --color-link: #6E9BFF;
+    --color-link-hover: #E6EBF3;
+    --color-diagram: #6E9BFF;
+    --color-inverse-bg: #F7F8FA;
+    --color-inverse-text: #13213C;
+    --color-focus: #6E9BFF;
+    --color-danger: #F87171;
+    --color-on-danger: #0B1220;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-tight);
+}
+code, pre, kbd, samp { font-family: var(--font-mono); }
+a { color: var(--color-link); }
+a:hover { color: var(--color-link-hover); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

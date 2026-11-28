@@ -1,8 +1,11 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { ThemeProvider } from 'next-themes'
 
+import './globals.css'
 import './styles.css'
+import { fontVariables } from './fonts'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
 
@@ -17,8 +20,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <header className="site-nav">
           <div className="site-wrapper">
             <div className="site-nav__inner">
@@ -54,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        </ThemeProvider>
       </body>
     </html>
   )
