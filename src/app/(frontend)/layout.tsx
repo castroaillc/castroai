@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import Script from 'next/script'
 import type { Metadata, Viewport } from 'next'
 import { ThemeProvider } from 'next-themes'
 
@@ -79,6 +80,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         </ThemeProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=G-PW1V8WL4Y2"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-PW1V8WL4Y2');
+        `}</Script>
       </body>
     </html>
   )
