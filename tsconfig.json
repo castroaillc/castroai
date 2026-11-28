@@ -40,6 +40,8 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "packages/castroai-brand/templates",
+    "packages/castroai-brand/scripts"
   ]
 }
