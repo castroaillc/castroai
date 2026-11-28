@@ -29,15 +29,20 @@ export const metadata: Metadata = {
 export const revalidate = 60
 
 export default async function HomePage() {
-  const payload = await getPayload({ config })
-
-  const { docs: recentPosts } = await payload.find({
-    collection: 'posts',
-    where: { status: { equals: 'published' } },
-    sort: '-publishedAt',
-    limit: 3,
-    depth: 1,
-  })
+  let recentPosts: Post[] = []
+  try {
+    const payload = await getPayload({ config })
+    const result = await payload.find({
+      collection: 'posts',
+      where: { status: { equals: 'published' } },
+      sort: '-publishedAt',
+      limit: 3,
+      depth: 1,
+    })
+    recentPosts = result.docs
+  } catch {
+    // DB unavailable at build time; will be populated at runtime via ISR
+  }
 
   return (
     <>

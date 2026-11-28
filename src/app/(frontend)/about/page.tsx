@@ -4,6 +4,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 
 import config from '@payload-config'
+import type { Page } from '@/payload-types'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -14,17 +15,21 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function AboutPage() {
-  const payload = await getPayload({ config })
-
-  const { docs } = await payload.find({
-    collection: 'pages',
-    where: {
-      and: [{ slug: { equals: 'about' } }, { status: { equals: 'published' } }],
-    },
-    depth: 1,
-    limit: 1,
-  })
-  const page = docs[0] ?? null
+  let page: Page | null = null
+  try {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection: 'pages',
+      where: {
+        and: [{ slug: { equals: 'about' } }, { status: { equals: 'published' } }],
+      },
+      depth: 1,
+      limit: 1,
+    })
+    page = docs[0] ?? null
+  } catch {
+    // DB unavailable at build time
+  }
 
   return (
     <div className="page-header" style={{ paddingBottom: 0 }}>

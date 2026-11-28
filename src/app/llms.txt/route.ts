@@ -8,16 +8,21 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://castroai.com'
 export const revalidate = 3600
 
 export async function GET() {
-  const payload = await getPayload({ config })
-
-  const { docs: posts } = await payload.find({
-    collection: 'posts',
-    where: { status: { equals: 'published' } },
-    select: { slug: true, title: true, excerpt: true, publishedAt: true },
-    sort: '-publishedAt',
-    limit: 1000,
-    depth: 0,
-  })
+  let posts: { slug?: string | null; title: string; excerpt?: string | null }[] = []
+  try {
+    const payload = await getPayload({ config })
+    const result = await payload.find({
+      collection: 'posts',
+      where: { status: { equals: 'published' } },
+      select: { slug: true, title: true, excerpt: true, publishedAt: true },
+      sort: '-publishedAt',
+      limit: 1000,
+      depth: 0,
+    })
+    posts = result.docs
+  } catch {
+    // DB unavailable
+  }
 
   const lines: string[] = [
     `# ${SITE_URL}`,

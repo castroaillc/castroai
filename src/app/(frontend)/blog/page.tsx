@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import type { Metadata } from 'next'
 
 import config from '@payload-config'
+import type { Post } from '@/payload-types'
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -14,15 +15,20 @@ export const metadata: Metadata = {
 export const revalidate = 60
 
 export default async function BlogPage() {
-  const payload = await getPayload({ config })
-
-  const { docs: posts } = await payload.find({
-    collection: 'posts',
-    where: { status: { equals: 'published' } },
-    sort: '-publishedAt',
-    limit: 50,
-    depth: 0,
-  })
+  let posts: Post[] = []
+  try {
+    const payload = await getPayload({ config })
+    const result = await payload.find({
+      collection: 'posts',
+      where: { status: { equals: 'published' } },
+      sort: '-publishedAt',
+      limit: 50,
+      depth: 0,
+    })
+    posts = result.docs
+  } catch {
+    // DB unavailable at build time
+  }
 
   return (
     <>

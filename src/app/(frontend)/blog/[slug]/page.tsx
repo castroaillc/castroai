@@ -16,56 +16,64 @@ export const revalidate = 60
 type Params = Promise<{ slug: string }>
 
 export async function generateStaticParams() {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'posts',
-    where: { status: { equals: 'published' } },
-    select: { slug: true },
-    limit: 1000,
-    depth: 0,
-  })
-  return docs
-    .filter((p) => p.slug)
-    .map((p) => ({ slug: p.slug as string }))
+  try {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection: 'posts',
+      where: { status: { equals: 'published' } },
+      select: { slug: true },
+      limit: 1000,
+      depth: 0,
+    })
+    return docs
+      .filter((p) => p.slug)
+      .map((p) => ({ slug: p.slug as string }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'posts',
-    where: {
-      and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }],
-    },
-    depth: 1,
-    limit: 1,
-  })
-  const post = docs[0]
-  if (!post) return { title: 'Post not found' }
+  try {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection: 'posts',
+      where: {
+        and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }],
+      },
+      depth: 1,
+      limit: 1,
+    })
+    const post = docs[0]
+    if (!post) return { title: 'Post not found' }
 
-  const ogImage =
-    post.seo?.ogImage && typeof post.seo.ogImage !== 'number'
-      ? (post.seo.ogImage as Media)
-      : post.coverImage && typeof post.coverImage !== 'number'
-        ? (post.coverImage as Media)
-        : null
+    const ogImage =
+      post.seo?.ogImage && typeof post.seo.ogImage !== 'number'
+        ? (post.seo.ogImage as Media)
+        : post.coverImage && typeof post.coverImage !== 'number'
+          ? (post.coverImage as Media)
+          : null
 
-  return {
-    title: post.seo?.metaTitle ?? post.title,
-    description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
-    openGraph: {
+    return {
       title: post.seo?.metaTitle ?? post.title,
       description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
-      type: 'article',
-      publishedTime: post.publishedAt ?? undefined,
-      images: ogImage?.url ? [{ url: ogImage.url }] : [],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.seo?.metaTitle ?? post.title,
-      description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
-      images: ogImage?.url ? [ogImage.url] : [],
-    },
+      openGraph: {
+        title: post.seo?.metaTitle ?? post.title,
+        description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
+        type: 'article',
+        publishedTime: post.publishedAt ?? undefined,
+        images: ogImage?.url ? [{ url: ogImage.url }] : [],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: post.seo?.metaTitle ?? post.title,
+        description: post.seo?.metaDescription ?? post.excerpt ?? undefined,
+        images: ogImage?.url ? [ogImage.url] : [],
+      },
+    }
+  } catch {
+    return { title: 'Post not found' }
   }
 }
 
