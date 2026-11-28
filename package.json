@@ -20,6 +20,7 @@
   "dependencies": {
     "@castroai/brand": "workspace:*",
     "@payloadcms/db-vercel-postgres": "3.94.2",
+    "@payloadcms/email-resend": "^3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
     "@payloadcms/storage-vercel-blob": "3.94.2",
