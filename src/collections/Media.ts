@@ -12,5 +12,19 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  upload: true,
+  upload: {
+    imageSizes: [
+      {
+        name: 'card',
+        width: 800,
+      },
+      {
+        name: 'og',
+        width: 1200,
+        height: 630,
+        position: 'centre',
+      },
+    ],
+    adminThumbnail: 'card',
+  },
 }
