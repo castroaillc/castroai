@@ -10,3 +10,6 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.83.0

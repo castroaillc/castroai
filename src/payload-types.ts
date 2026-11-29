@@ -227,6 +227,16 @@ export interface Post {
       }[]
     | null;
   /**
+   * Links to where this post also lives (Dev.to, Medium, etc.)
+   */
+  crossPosts?:
+    | {
+        platform: 'devto' | 'medium' | 'hashnode' | 'linkedin' | 'twitter' | 'substack' | 'other';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Optional. Full YouTube URL for video posts (e.g. https://youtube.com/watch?v=…).
    */
   youtubeUrl?: string | null;
@@ -492,6 +502,13 @@ export interface PostsSelect<T extends boolean = true> {
     | T
     | {
         tag?: T;
+        id?: T;
+      };
+  crossPosts?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
         id?: T;
       };
   youtubeUrl?: T;

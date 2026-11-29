@@ -104,6 +104,35 @@ export const Posts: CollectionConfig = {
       ],
     },
     {
+      name: 'crossPosts',
+      label: 'Also published on',
+      type: 'array',
+      admin: {
+        description: 'Links to where this post also lives (Dev.to, Medium, etc.)',
+      },
+      fields: [
+        {
+          name: 'platform',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'Dev.to', value: 'devto' },
+            { label: 'Medium', value: 'medium' },
+            { label: 'Hashnode', value: 'hashnode' },
+            { label: 'LinkedIn', value: 'linkedin' },
+            { label: 'X / Twitter', value: 'twitter' },
+            { label: 'Substack', value: 'substack' },
+            { label: 'Other', value: 'other' },
+          ],
+        },
+        {
+          name: 'url',
+          type: 'text',
+          required: true,
+        },
+      ],
+    },
+    {
       name: 'youtubeUrl',
       label: 'YouTube Video URL',
       type: 'text',

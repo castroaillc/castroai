@@ -7,6 +7,7 @@ import { ThemeProvider } from 'next-themes'
 import './globals.css'
 import './styles.css'
 import { fontVariables } from './fonts'
+import { ThemeToggle } from './components/NavToggles'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
 
@@ -63,6 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </li>
                 </ul>
               </nav>
+              <div className="nav-toggles">
+                <ThemeToggle />
+              </div>
             </div>
           </div>
         </header>
@@ -73,9 +77,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="site-wrapper">
             <div className="site-footer__inner">
               <span>© {new Date().getFullYear()} Steve Castro</span>
-              <Link href="/admin" aria-label="Admin panel">
-                Admin
-              </Link>
             </div>
           </div>
         </footer>
