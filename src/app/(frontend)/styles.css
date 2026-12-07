@@ -69,6 +69,14 @@ video {
   color: var(--color-text);
 }
 
+.lp-contact {
+  scroll-margin-top: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 .nav-toggles {
   display: flex;
   align-items: center;
@@ -773,6 +781,43 @@ video {
   color: var(--color-text);
 }
 
+/* ---- Social links ---- */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.social-links a:hover {
+  color: var(--color-text);
+  background: var(--color-surface-sunk);
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.lp-hero__socials {
+  margin-top: 1.25rem;
+  margin-left: -0.6rem;
+}
+
 /* ---- Utility ---- */
 
 .empty-state {
@@ -783,8 +828,8 @@ video {
 
 /* ============================================================
    Hallmark · v2.0.0 · castroai.com landing page
-   genre: editorial · theme: @castroai/brand (locked) · job: consulting inquiry
-   critique: split hero (name + photo), employer strip, 3-col services, Mintsy feature, contact band
+   genre: editorial · theme: @castroai/brand (locked) · job: consulting / forward-deployed engagement inquiry
+   critique: split hero (KPI headline + photo), employer strip, positioning, KPI outcome cards, 4-step process, FAQ, contact band
    ============================================================ */
 
 html,
@@ -854,29 +899,37 @@ body {
   align-items: center;
 }
 
-.lp-hero__name {
+.lp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-text);
+  margin: 0 0 1.25rem;
+}
+
+.lp-hero__headline {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 6.5vw, 4.5rem);
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
   font-weight: 700;
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-tight);
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
+  max-width: 18ch;
   overflow-wrap: break-word;
   min-width: 0;
   color: var(--color-text);
+  text-wrap: balance;
 }
 
-.lp-hero__role {
-  font-size: 1rem;
-  color: var(--color-text-muted);
-  margin: 0 0 1.5rem;
-  font-weight: 400;
+.lp-hero__accent {
+  color: var(--color-accent-text);
 }
 
 .lp-hero__sub {
   font-size: 1.1rem;
   color: var(--color-text-muted);
-  max-width: 46ch;
+  max-width: 52ch;
   margin: 0 0 2.5rem;
   line-height: 1.65;
 }
@@ -951,7 +1004,7 @@ body {
 
 .lp-services__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
   gap: 1.5rem;
 }
 
@@ -978,54 +1031,231 @@ body {
   margin: 0;
 }
 
-/* ---- Featured work ---- */
-
-.lp-work__card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  background: var(--color-surface);
+.lp-hero__actions--center {
+  justify-content: center;
 }
 
-.lp-work__meta {
-  display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
+.lp-icp__cta {
+  margin-top: 2.5rem;
 }
 
-.lp-work__title {
+.lp-contact__alt {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 1.5rem 0 0;
+}
+
+.lp-contact__alt a {
+  color: var(--color-link);
+}
+
+.lp-contact__alt a:hover {
+  color: var(--color-link-hover);
+}
+
+/* ---- Booking embed ---- */
+
+.lp-book {
+  max-width: 52rem;
+  margin: 4rem auto 0;
+  scroll-margin-top: 5rem;
+}
+
+.lp-book__title {
   font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: var(--tracking-heading);
+  margin: 0 0 0.5rem;
+}
+
+.lp-book__sub {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1.5rem;
+}
+
+.lp-book__frame {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #fff; /* Google's scheduler renders light-only */
+}
+
+.lp-book__frame iframe {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
+}
+
+/* ---- Floating WhatsApp widget ---- */
+
+.wa-float {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.5rem;
+  min-width: 3.5rem;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wa-float:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.28);
+}
+
+.wa-float:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+.wa-float__label {
+  padding-right: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .wa-float__label {
+    display: none;
+  }
+
+  .wa-float {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .lp-book__frame iframe {
+    height: 720px;
+  }
+}
+
+@media print {
+  .wa-float {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float {
+    transition: none;
+  }
+}
+
+/* ---- KPI label on service cards ---- */
+
+.lp-service-card__kpi {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  margin: 0 0 0.9rem;
+}
+
+.lp-service-card__kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
   margin: 0 0 1rem;
+  padding: 0;
+}
+
+.lp-service-card__kpis li {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+}
+
+/* ---- Positioning ---- */
+
+.lp-pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2rem 4rem;
+  align-items: start;
+  padding-top: 4.5rem;
+}
+
+.lp-pitch__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.15;
+  margin: 0;
   color: var(--color-text);
 }
 
-.lp-work__desc {
-  font-size: 0.95rem;
-  line-height: 1.7;
+.lp-pitch__text {
+  font-size: 1.05rem;
+  line-height: 1.75;
   color: var(--color-text-muted);
-  margin: 0 0 1.5rem;
   max-width: 60ch;
 }
 
-.lp-work__link {
-  color: var(--color-link);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+.lp-pitch__text p {
+  margin: 0 0 1.25rem;
+}
+
+.lp-pitch__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Process steps ---- */
+
+.lp-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem;
+}
+
+.lp-step {
+  border-top: 2px solid var(--color-border);
+  padding-top: 1.25rem;
+}
+
+.lp-step__num {
+  display: block;
   font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-accent-text);
+  margin-bottom: 0.75rem;
 }
 
-.lp-work__link:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 3px;
-  border-radius: 2px;
+.lp-step__title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 0.6rem;
+  color: var(--color-text);
 }
 
-.lp-work__link:hover {
-  color: var(--color-link-hover);
+.lp-step__body {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
 /* ---- Contact band ---- */
@@ -1052,52 +1282,6 @@ body {
   font-size: 1rem;
   color: var(--color-text-muted);
   margin: 0 0 2rem;
-}
-
-/* ---- About prose ---- */
-
-.lp-about__text {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--color-text-muted);
-  max-width: 68ch;
-}
-
-.lp-about__text p {
-  margin: 1.25rem 0;
-}
-
-.lp-about__text p:first-child {
-  margin-top: 0;
-}
-
-/* ---- Stats strip ---- */
-
-.lp-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem 4rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.lp-stat__value {
-  font-family: var(--font-heading);
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-text);
-  line-height: 1;
-  display: block;
-}
-
-.lp-stat__label {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  font-weight: 500;
-  display: block;
-  margin-top: 0.3rem;
 }
 
 /* ---- FAQ ---- */
@@ -1156,41 +1340,6 @@ body {
   margin: 0 0 1.25rem;
 }
 
-/* ---- Quote ---- */
-
-.lp-quote {
-  border-left: 4px solid var(--color-accent);
-  padding: 1.25rem 1.75rem;
-  background: var(--color-surface);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  max-width: 64ch;
-  margin: 0;
-}
-
-.lp-quote__text {
-  font-size: 1.1rem;
-  line-height: 1.65;
-  font-style: italic;
-  color: var(--color-text);
-  margin: 0 0 1rem;
-}
-
-.lp-quote__cite {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  font-style: normal;
-}
-
-/* ---- Updated stamp ---- */
-
-.lp-updated {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  letter-spacing: 0.03em;
-  margin: 0 0 2rem;
-}
-
 /* ---- Responsive ---- */
 
 @media (max-width: 768px) {
@@ -1210,6 +1359,11 @@ body {
 
   .lp-contact {
     padding: 3.5rem 0;
+  }
+
+  .lp-pitch {
+    grid-template-columns: 1fr;
+    padding-top: 3rem;
   }
 }
 

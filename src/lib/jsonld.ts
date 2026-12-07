@@ -1,4 +1,5 @@
 import type { Post, Media } from '@/payload-types'
+import { LINKEDIN_URL, X_URL } from '@/lib/contact'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
 const AUTHOR_NAME = 'Steven Castro'
@@ -10,7 +11,7 @@ export function personSchema() {
     '@id': `${SITE_URL}/#person`,
     name: AUTHOR_NAME,
     url: SITE_URL,
-    sameAs: [],
+    sameAs: [LINKEDIN_URL, X_URL],
   }
 }
 
@@ -35,7 +36,7 @@ export function organizationSchema() {
     name: AUTHOR_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/castro-ai-logo-primary.svg`,
-    sameAs: [],
+    sameAs: [LINKEDIN_URL, X_URL],
   }
 }
 

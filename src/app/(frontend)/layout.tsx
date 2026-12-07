@@ -8,6 +8,8 @@ import './globals.css'
 import './styles.css'
 import { fontVariables } from './fonts'
 import { ThemeToggle } from './components/NavToggles'
+import { WhatsAppIcon, SocialLinks } from './components/Icons'
+import { WHATSAPP_HREF } from '@/lib/contact'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.castroai.com'
 
@@ -77,9 +79,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="site-wrapper">
             <div className="site-footer__inner">
               <span>© {new Date().getFullYear()} Steve Castro</span>
+              <SocialLinks />
             </div>
           </div>
         </footer>
+
+        <a
+          href={WHATSAPP_HREF}
+          className="wa-float"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message Steven on WhatsApp"
+        >
+          <WhatsAppIcon size={28} />
+          <span className="wa-float__label">Chat on WhatsApp</span>
+        </a>
         </ThemeProvider>
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=G-PW1V8WL4Y2"
