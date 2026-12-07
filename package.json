@@ -17,6 +17,7 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed:harness": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env --env-file=.env.local src/seed/harness-stack-post.ts",
+    "seed:fde": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env --env-file=.env.local src/seed/fde-post.ts",
     "generate:favicon": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/generate-favicon.ts"
   },
   "dependencies": {
